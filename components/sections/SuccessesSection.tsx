@@ -1,3 +1,5 @@
+import { Reveal, Stagger, StaggerItem } from "@/components/ui/motion";
+
 export function SuccessesSection() {
     const successesByYear = [
         {
@@ -38,7 +40,7 @@ export function SuccessesSection() {
     return (
         <section id="sukcesy" className="page-section bg-white">
             <div className="page-container">
-                <div className="section-heading">
+                <Reveal className="section-heading">
                     <p className="text-brand-red font-semibold text-sm mb-3">
                         Osiągnięcia uczniów
                     </p>
@@ -48,10 +50,11 @@ export function SuccessesSection() {
                     <p className="section-copy">
                         Nasi uczniowie regularnie pokazują, że systematyczna praca przynosi wyniki w konkursach przedmiotowych i na międzynarodowych certyfikatach.
                     </p>
-                </div>
+                </Reveal>
 
-                <div className="grid md:grid-cols-2 gap-6 mb-12 max-w-4xl mx-auto">
-                    <div className="bg-brand-navy rounded-2xl border border-brand-navy p-8 text-center flex flex-col justify-center shadow-sm">
+                <Stagger className="mx-auto mb-12 grid max-w-4xl gap-6 md:grid-cols-2">
+                    <StaggerItem whileHover={{ y: -4 }}>
+                    <div className="flex flex-col justify-center rounded-2xl border border-brand-navy bg-brand-navy p-8 text-center shadow-sm">
                         <div className="text-brand-red text-3xl mb-3">
                             <i className="fa-solid fa-graduation-cap"></i>
                         </div>
@@ -59,8 +62,10 @@ export function SuccessesSection() {
                         <p className="text-sm font-medium text-white/80 mt-1">British Council</p>
                         <p className="text-xs text-white/70 mt-1">Przygotowanie do FCE (B2) i CAE (C1)</p>
                     </div>
+                    </StaggerItem>
 
-                    <div className="bg-linear-to-br from-yellow-50 to-amber-50 rounded-2xl border border-yellow-100 p-8 text-center flex flex-col justify-center shadow-sm">
+                    <StaggerItem whileHover={{ y: -4 }}>
+                    <div className="flex flex-col justify-center rounded-2xl border border-yellow-100 bg-linear-to-br from-yellow-50 to-amber-50 p-8 text-center shadow-sm">
                         <div className="text-yellow-600 text-3xl mb-3">
                             <i className="fa-solid fa-medal"></i>
                         </div>
@@ -68,9 +73,10 @@ export function SuccessesSection() {
                         <p className="text-sm font-medium text-gray-700 mt-1">Złote Orły Edukacji</p>
                         <p className="text-xs text-gray-500 mt-1">Laureat od 2020 do 2026 roku</p>
                     </div>
-                </div>
+                    </StaggerItem>
+                </Stagger>
 
-                <div className="bg-brand-navy rounded-3xl p-8 md:p-10 shadow-xl text-white mb-16 relative overflow-hidden ring-1 ring-white/10">
+                <Reveal className="relative mb-16 overflow-hidden rounded-3xl bg-brand-navy p-8 text-white shadow-xl ring-1 ring-white/10 md:p-10">
                     <div className="absolute top-0 right-0 p-8 opacity-10 text-9xl">
                         <i className="fa-solid fa-award"></i>
                     </div>
@@ -86,28 +92,28 @@ export function SuccessesSection() {
                             </p>
                         </div>
                     </div>
-                </div>
+                </Reveal>
 
                 <div className="max-w-4xl mx-auto">
-                    <div className="mb-10 text-center">
+                    <Reveal className="mb-10 text-center">
                         <h3 className="text-2xl font-serif font-bold text-brand-navy mb-2">
                             Historia naszych osiągnięć
                         </h3>
                         <p className="text-gray-700 text-lg">
                             Sukcesy naszych uczniów w Wojewódzkim Konkursie Języka Angielskiego
                         </p>
-                    </div>
+                    </Reveal>
 
-                    <div className="relative border-l-2 border-gray-200 ml-4 md:ml-8 space-y-12 pb-8">
+                    <Stagger className="relative ml-4 space-y-12 border-l-2 border-gray-200 pb-8 md:ml-8" stagger={0.16}>
                         {successesByYear.map((item) => (
-                            <div key={item.year} className="relative pl-8 md:pl-12">
+                            <StaggerItem key={item.year} className="relative pl-8 md:pl-12">
                                 <div className="absolute -left-2.75 top-1.5 w-5 h-5 bg-white border-4 border-brand-red rounded-full shadow-sm"></div>
 
                                 <h4 className="text-2xl font-bold text-brand-navy mb-6">{item.year}</h4>
 
                                 <div className="grid sm:grid-cols-2 gap-4">
                                     {item.laureates && item.laureates.length > 0 && (
-                                        <div className="bg-brand-light rounded-xl p-4 border border-gray-100">
+                                        <Reveal className="rounded-xl border border-gray-100 bg-brand-light p-4" whileHover={{ y: -3 }}>
                                             <div className="flex items-center gap-2 mb-2">
                                                 <i className="fa-solid fa-trophy text-yellow-500"></i>
                                                 <span className="font-bold text-brand-navy">Laureaci</span>
@@ -115,11 +121,11 @@ export function SuccessesSection() {
                                             <p className="text-sm text-gray-700 leading-relaxed">
                                                 {item.laureates.join(", ")}
                                             </p>
-                                        </div>
+                                        </Reveal>
                                     )}
 
                                     {item.finalists && item.finalists.length > 0 && (
-                                        <div className="bg-gray-50 rounded-xl p-4 border border-gray-100">
+                                        <Reveal className="rounded-xl border border-gray-100 bg-gray-50 p-4" whileHover={{ y: -3 }}>
                                             <div className="flex items-center gap-2 mb-2">
                                                 <i className="fa-solid fa-medal text-gray-400"></i>
                                                 <span className="font-bold text-brand-navy">Finaliści</span>
@@ -127,11 +133,11 @@ export function SuccessesSection() {
                                             <p className="text-sm text-gray-700 leading-relaxed">
                                                 {item.finalists.join(", ")}
                                             </p>
-                                        </div>
+                                        </Reveal>
                                     )}
 
                                     {item.regional && item.regional.length > 0 && (
-                                        <div className="bg-gray-50 rounded-xl p-4 border border-gray-100">
+                                        <Reveal className="rounded-xl border border-gray-100 bg-gray-50 p-4" whileHover={{ y: -3 }}>
                                             <div className="flex items-center gap-2 mb-2">
                                                 <i className="fa-solid fa-star text-brand-red"></i>
                                                 <span className="font-bold text-brand-navy">Awans do etapu rejonowego</span>
@@ -139,12 +145,12 @@ export function SuccessesSection() {
                                             <p className="text-sm text-gray-700 leading-relaxed">
                                                 {item.regional.join(", ")}
                                             </p>
-                                        </div>
+                                        </Reveal>
                                     )}
                                 </div>
-                            </div>
+                            </StaggerItem>
                         ))}
-                    </div>
+                    </Stagger>
                 </div>
             </div>
         </section>

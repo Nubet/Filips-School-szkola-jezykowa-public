@@ -1,5 +1,6 @@
 import { fetchFiveStarReviews } from "@/lib/services/google-reviews";
 import Image from "next/image";
+import { Reveal, Stagger, StaggerItem } from "@/components/ui/motion";
 
 export async function TestimonialsSection() {
   const reviews = (await fetchFiveStarReviews()).slice(0, 3);
@@ -7,7 +8,7 @@ export async function TestimonialsSection() {
   return (
     <section id="opinie" className="page-section bg-brand-sand">
       <div className="page-container">
-        <div className="section-heading">
+        <Reveal className="section-heading">
           <h2 className="section-title mb-4">
             Co zyskują nasi uczniowie?
           </h2>
@@ -15,14 +16,15 @@ export async function TestimonialsSection() {
             Najpierw korzyść, potem dowód. Średnia 4.9/5.0 na podstawie 97 opinii
             w Google.
           </p>
-        </div>
+        </Reveal>
 
-        <div className="grid gap-8 md:grid-cols-3">
+        <Stagger className="grid gap-8 md:grid-cols-3" stagger={0.14}>
           {reviews.length ? (
             reviews.map((review, index) => (
-              <div
+              <StaggerItem
                 key={review.id}
                 className={`relative rounded-2xl bg-white p-8 shadow-sm ${index === 1 ? "ring-2 ring-brand-red/20 shadow-lg" : ""}`}
+                whileHover={{ y: -6 }}
               >
                 <i className="fa-solid fa-quote-right absolute top-6 right-8 text-4xl text-gray-100"></i>
                 <div className="flex text-yellow-400 mb-4">
@@ -54,14 +56,14 @@ export async function TestimonialsSection() {
                     <div className="text-xs text-gray-600">Opinia z Google, 5/5</div>
                   </div>
                 </div>
-              </div>
+              </StaggerItem>
             ))
           ) : (
-            <div className="rounded-2xl border border-dashed border-gray-300 bg-white p-8 text-center text-gray-700 md:col-span-3">
+            <Reveal className="rounded-2xl border border-dashed border-gray-300 bg-white p-8 text-center text-gray-700 md:col-span-3">
               Opinie Google są chwilowo niedostępne.
-            </div>
+            </Reveal>
           )}
-        </div>
+        </Stagger>
       </div>
     </section>
   );

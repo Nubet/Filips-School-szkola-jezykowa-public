@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-navy: #0B1D3A;
+  --color-brand-red: #C8102E;
+  --color-brand-red-dark: #B10E28;
+  --color-brand-light: #F8F9FA;
+  --color-brand-sand: #F3EFEA;
+  --color-brand-facebook: #1877F2;
+  --color-brand-facebook-dark: #1864D9;
+  
+  --font-sans: var(--font-inter), sans-serif;
+  --font-serif: var(--font-playfair), serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-brand-light);
+  }
+}
+
+@layer utilities {
+  .page-container {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .page-section {
+    @apply py-20 lg:py-24;
+  }
+
+  .section-heading {
+    @apply mx-auto mb-12 max-w-3xl text-center lg:mb-16;
+  }
+
+  .section-title {
+    @apply font-serif text-3xl font-bold text-brand-navy text-balance lg:text-4xl;
+  }
+
+  .section-copy {
+    @apply text-lg leading-relaxed text-gray-700 text-pretty;
+  }
+
+  .surface-card {
+    @apply rounded-3xl border border-gray-100 bg-white shadow-sm;
+  }
+
+  .button-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-red px-7 py-3 font-medium text-white transition-colors hover:bg-brand-red-dark focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-brand-navy;
+  }
+
+  .button-primary-on-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-red px-8 py-4 font-semibold text-white transition-colors hover:bg-brand-red-dark focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-white;
+  }
+
+  .button-facebook {
+    @apply inline-flex items-center justify-center gap-3 rounded-xl bg-brand-facebook px-8 py-4 font-semibold text-white transition-colors hover:bg-brand-facebook-dark focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-white;
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  .pattern-bg {
+    background-image: radial-gradient(var(--color-brand-navy) 1px, transparent 1px);
+    background-size: 24px 24px;
+    opacity: 0.05;
+  }
+  .clip-diagonal {
+    clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+  }
+}

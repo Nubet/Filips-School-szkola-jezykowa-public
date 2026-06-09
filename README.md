@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Filip's School
 
-## Getting Started
+Projekt strony internetowej dla szkoły językowej Filip's School zbudowana w `Next.js` z wykorzystaniem `React`, `TypeScript` i `Tailwind CSS`.
 
-First, run the development server:
+Strona porządkuje komunikację szkoły i skupia się na tym, co realnie ją wyróżnia: osiągnięciach uczniów w konkursach kuratoryjnych, wyjazdach edukacyjnych do Londynu oraz wiarygodnym pokazaniu oferty.
+
+## Co zostało zrobione
+
+- opracowanie koncepcji strony dla szkoły, która wcześniej nie miała własnej witryny
+- przygotowanie logo, stylistyki i spójnego układu strony
+- mocniejsze pokazanie wyników uczniów i sukcesów konkursowych
+- wyeksponowanie wyjazdów edukacyjnych do Londynu
+- uporządkowanie oferty i najważniejszych informacji dla rodziców i kursantów
+- zbudowanie bardziej wiarygodnej i nowoczesnej prezentacji szkoły
+
+## Efekt
+
+Powstała krótka, czytelna i przekonująca wizualizacja strony, która pokazuje charakter szkoły, jej osiągnięcia i wartość oferty.
+
+## Podgląd strony
+
+https://filips-school-szkola-jezykowa-publi.vercel.app
+
+<img src="./public/preview.png" alt="Podglad strony Filip's School" width="100%" />
+
+## Uruchomienie lokalne
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Aplikacja będzie dostępna pod adresem `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Skrypty
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm run dev` - uruchamia środowisko developerskie
+- `npm run build` - buduje aplikację produkcyjną
+- `npm run start` - uruchamia build produkcyjny
+- `npm run lint` - uruchamia ESLint
 
-## Learn More
+## Autorstwo
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Autor: `Norbert Fila`
+- Strona: `https://norbertfila.com`
